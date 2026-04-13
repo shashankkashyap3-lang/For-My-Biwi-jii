@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Book Just For You 📖✨</title>
+    <style>
+        :root {
+            --bg-color: #050505;
+            --text-color: #ffffff;
+            --primary-pink: #ff1493;
+            --neon-pink: #ff007f;
+            --gold: #ffd700;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .book-container {
+            width: 90%;
+            max-width: 450px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 20, 147, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.7);
+            position: relative;
+        }
+
+        .page {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .active-page {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(45deg, var(--primary-pink), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 20, 147, 0.5);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: var(--primary-pink);
+            margin-top: 0;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #ddd;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, var(--primary-pink), var(--neon-pink));
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 20, 147, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.7);
+        }
+
+        #noBtn {
+            background: #444;
+            position: absolute;
+            transition: 0.1s;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .time-box {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+            width: 70px;
+        }
+
+        .time-box span {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        .gift {
+            font-size: 80px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gift:hover {
+            transform: scale(1.1);
+        }
+
+        .final-wish {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--gold);
+            text-shadow: 0 0 20px var(--gold);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Heart Animation */
+        .heart {
+            position: absolute;
+            color: var(--primary-pink);
+            font-size: 20px;
+            pointer-events: none;
+            animation: fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="book-container">
+        <div class="page active-page" id="p1">
+            <div style="font-size: 60px;">📖</div>
+            <h1>The Book of Us</h1>
+            <p>Yeh kitab sirf tumhare liye hai. Iske har panne mein hamari kahani hai. Kya tum padhna chahogi?</p>
+            <button class="btn" onclick="nextPage(1, 2)">Haan, Bilkul! ❤️</button>
+        </div>
+
+        <div class="page" id="p2">
+            <h2>Chapter 1: The Beginning</h2>
+            <p>Mujhe aaj bhi yaad hai jab hum pehli baar mile the. Tumhari smile ne usi din mera dil chura liya tha. Tab se meri duniya tumse shuru aur tum par hi khatam hoti hai.</p>
+            <button class="btn" onclick="nextPage(2, 3)">Aage Padho 👉</button>
+        </div>
+
+        <div class="page" id="p3">
+            <h2>Chapter 2: 14 Months of Love</h2>
+            <p>In 14 mahino mein humne saath mein bahut masti ki, thodi ladai ki, aur bahut saara pyaar kiya. Main promise karta hoon ki main hamesha tumhara dhyan rakhunga aur tumhe khush rakhunga.</p>
+            <button class="btn" onclick="nextPage(3, 4)">Ek Secret? 🤫</button>
+        </div>
+
+        <div class="page" id="p4">
+            <h2>Chapter 3: The Big Question</h2>
+            <p>Kya main tumhare liye ek achha boyfriend hoon?</p>
+            <div style="height: 100px; position: relative;">
+                <button class="btn" onclick="nextPage(4, 5)">Haan, bahut! 🥰</button>
+                <button class="btn" id="noBtn" onmouseover="moveNo()">Nahi 😜</button>
+            </div>
+        </div>
+
+        <div class="page" id="p5">
+            <h2>Chapter 4: The Mystery Box</h2>
+            <p>Tumhare liye mere paas ek gift hai... lekin usse kholne se pehle ek zaroori countdown dekho.</p>
+            <button class="btn" onclick="nextPage(5, 6)">See the Countdown ⏳</button>
+        </div>
+
+        <div class="page" id="p6">
+            <h2>Chapter 5: Counting Down to Your Birthday</h2>
+            <p>Ab bas kuch hi din baki hain jab mera sabse favorite insan ka janamdin aayega! Yeh Countdown dekho:</p>
+            <div class="countdown" id="birthdayCountdown">
+                <div class="time-box"><span id="days">00</span><p>Days</p></div>
+                <div class="time-box"><span id="hours">00</span><p>Hours</p></div>
+                <div class="time-box"><span id="minutes">00</span><p>Mins</p></div>
+                <div class="time-box"><span id="seconds">00</span><p>Secs</p></div>
+            </div>
+            <button class="btn" onclick="nextPage(6, 7)" style="margin-top: 30px;">Open your Gift 🎁</button>
+        </div>
+
+        <div class="page" id="p7">
+            <div class="final-wish">Happy Birthday! 🎂</div>
+            <div class="gift" onclick="celebrate()">🎁</div>
+            <p>Is box par tap karke dekho, isme mera dil aur birthday ki wishes hain.</p>
+            <p id="finalMsg" style="font-style: italic; font-size: 1rem; color: #ffb1be;"></p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        function nextPage(curr, nxt) {
+            document.getElementById('p' + curr).classList.remove('active-page');
+            document.getElementById('p' + nxt).classList.add('active-page');
+            if(nxt === 6) startCountdown();
+        }
+
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        // Countdown Timer to 10th May
+        function startCountdown() {
+            const birthdayDate = new Date("May 10, 2026 00:00:00").getTime();
+            setInterval(function() {
+                const now = new Date().getTime();
+                const distance = birthdayDate - now;
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById("days").innerText = days;
+                document.getElementById("hours").innerText = hours;
+                document.getElementById("minutes").innerText = minutes;
+                document.getElementById("seconds").innerText = seconds;
+            }, 1000);
+        }
+
+        function celebrate() {
+            // Confetti Cannon
+            var duration = 15 * 1000;
+            var end = Date.now() + duration;
+            var colors = ['#ff1493', '#ffd700', '#ffffff'];
+
+            (function frame() {
+                confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: colors });
+                confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: colors });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+
+            // Typing final message
+            const text = "Agle mahine tumhara janamdin hai, aur main usse yaadgaar banane ki poori koshish karunga. Main bahut lucky hoon ki tum meri life mein ho. I Love You Forever! ✨";
+            let i = 0;
+            const target = document.getElementById('finalMsg');
+            function type() {
+                if (i < text.length) {
+                    target.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 55);
+                }
+            }
+            type();
+        }
+
+        // Heart animation for final stage
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 4000);
+        }, 300);
+    </script>
+</body>
+</html>
